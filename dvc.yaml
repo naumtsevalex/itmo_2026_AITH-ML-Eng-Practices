@@ -14,3 +14,22 @@ stages:
       - uv.lock
     outs:
       - data/prepared/titanic.csv
+  train:
+    cmd: uv run --locked python -m src.pipeline train
+    deps:
+      - data/prepared/titanic.csv
+      - src/pipeline.py
+      - src/train.py
+    params:
+      - model.C
+    outs:
+      - artifacts/hw-4/model.pkl
+  evaluate:
+    cmd: uv run --locked python -m src.pipeline evaluate
+    deps:
+      - data/prepared/titanic.csv
+      - artifacts/hw-4/model.pkl
+      - src/pipeline.py
+      - src/train.py
+    metrics:
+      - artifacts/hw-4/metrics.json
